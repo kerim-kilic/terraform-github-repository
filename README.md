@@ -80,8 +80,8 @@ which GitHub adds itself. Keep the App's private key outside any repository.
 
 ## Not covered
 
-The provider can't manage these today, so they stay manual: CodeQL default setup, private vulnerability reporting, and
-approval of workflow runs from outside contributors.
+The provider can't manage these today, so they stay manual: CodeQL default setup, private vulnerability reporting,
+release immutability, and approval of workflow runs from outside contributors.
 
 <!-- BEGIN_TF_DOCS -->
 ## Inputs
