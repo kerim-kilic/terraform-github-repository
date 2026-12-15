@@ -1,0 +1,29 @@
+name: Checks
+
+# Lint, validate and scan the module and its example, check this workflow, and scan the history for secrets, using the
+# shared workflows in kerim-kilic/ci-workflows. No GitHub credentials: nothing is planned or applied.
+# No path filters, so every check reports on every pull request and can be required on main.
+on:
+  pull_request:
+  push:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: checks-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  terraform:
+    uses: kerim-kilic/ci-workflows/.github/workflows/terraform.yml@d94e44df076d1fb1b2bce5faf6972a41c6a2c872 # v1.3.0
+    with:
+      working-directory: .
+      validate-directories: '[".", "examples/basic"]'
+      tflint-recursive: true
+
+  repo:
+    uses: kerim-kilic/ci-workflows/.github/workflows/repo-checks.yml@d94e44df076d1fb1b2bce5faf6972a41c6a2c872 # v1.3.0
+
+  secrets:
+    uses: kerim-kilic/ci-workflows/.github/workflows/secrets.yml@d94e44df076d1fb1b2bce5faf6972a41c6a2c872 # v1.3.0
